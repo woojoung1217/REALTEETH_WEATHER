@@ -1,2 +1,2 @@
-export * from './hooks/useCurrentWeather';
-export * from './hooks/useWeatherForecast';
+export * from "./hooks/useCurrentWeather";
+export * from "./hooks/useWeatherForecast";

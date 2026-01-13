@@ -1,5 +1,5 @@
-import axios from 'axios';
-import { API_CONFIG } from '../config/api';
+import axios from "axios";
+import { API_CONFIG } from "../config/api";
 
 // 디버깅: API 키 확인
 console.log("🔑 API 클라이언트 설정:");
@@ -12,8 +12,8 @@ export const weatherApiClient = axios.create({
   baseURL: API_CONFIG.BASE_URL,
   params: {
     appid: API_CONFIG.API_KEY,
-    units: 'metric', // 섭씨 온도
-    lang: 'kr', // 한국어
+    units: "metric", // 섭씨 온도
+    lang: "kr", // 한국어
   },
 });
 

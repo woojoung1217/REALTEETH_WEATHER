@@ -1,12 +1,16 @@
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { QueryProvider } from "./QueryProvider";
-import { HomePage } from "@/pages";
+import { HomePage, DetailPage } from "@/pages";
 
 function App() {
   return (
     <QueryProvider>
-      <div className="min-h-screen bg-gray-50">
-        <HomePage />
-      </div>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/detail/:id" element={<DetailPage />} />
+        </Routes>
+      </BrowserRouter>
     </QueryProvider>
   );
 }

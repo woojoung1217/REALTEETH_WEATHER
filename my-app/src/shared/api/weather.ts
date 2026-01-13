@@ -32,18 +32,20 @@ export const getCurrentWeather = async (lat: number, lon: number): Promise<Curre
       if (error.response?.status === 401) {
         const errorData = error.response?.data as { cod?: number; message?: string } | undefined;
         const errorMessage = errorData?.message || "알 수 없는 오류";
-        
+
         console.error("❌ 401 에러 상세:");
         console.error("에러 메시지:", errorMessage);
         console.error("API 키:", API_CONFIG.API_KEY.substring(0, 8) + "...");
         console.error("해결 방법:");
         console.error("1. 브라우저에서 직접 테스트:");
-        console.error(`   https://api.openweathermap.org/data/2.5/weather?lat=37.5665&lon=126.9780&appid=${API_CONFIG.API_KEY}&units=metric`);
+        console.error(
+          `   https://api.openweathermap.org/data/2.5/weather?lat=37.5665&lon=126.9780&appid=${API_CONFIG.API_KEY}&units=metric`
+        );
         console.error("2. https://openweathermap.org/api_keys 에서 API 키 상태 확인");
         console.error("3. API 키가 'Active' 상태인지 확인");
         console.error("4. 새로 발급한 경우 최대 10분 대기");
         console.error("5. 문제가 계속되면 새 API 키 재발급");
-        
+
         throw new Error(`API 키가 유효하지 않습니다. (${errorMessage}) OpenWeatherMap에서 API 키를 확인해주세요.`);
       }
       if (error.response?.status === 404) {
@@ -71,18 +73,20 @@ export const getWeatherForecast = async (lat: number, lon: number): Promise<Weat
       if (error.response?.status === 401) {
         const errorData = error.response?.data as { cod?: number; message?: string } | undefined;
         const errorMessage = errorData?.message || "알 수 없는 오류";
-        
+
         console.error("❌ 401 에러 상세:");
         console.error("에러 메시지:", errorMessage);
         console.error("API 키:", API_CONFIG.API_KEY.substring(0, 8) + "...");
         console.error("해결 방법:");
         console.error("1. 브라우저에서 직접 테스트:");
-        console.error(`   https://api.openweathermap.org/data/2.5/weather?lat=37.5665&lon=126.9780&appid=${API_CONFIG.API_KEY}&units=metric`);
+        console.error(
+          `   https://api.openweathermap.org/data/2.5/weather?lat=37.5665&lon=126.9780&appid=${API_CONFIG.API_KEY}&units=metric`
+        );
         console.error("2. https://openweathermap.org/api_keys 에서 API 키 상태 확인");
         console.error("3. API 키가 'Active' 상태인지 확인");
         console.error("4. 새로 발급한 경우 최대 10분 대기");
         console.error("5. 문제가 계속되면 새 API 키 재발급");
-        
+
         throw new Error(`API 키가 유효하지 않습니다. (${errorMessage}) OpenWeatherMap에서 API 키를 확인해주세요.`);
       }
       throw new Error(`예보 정보를 가져오는 중 오류가 발생했습니다: ${error.message}`);

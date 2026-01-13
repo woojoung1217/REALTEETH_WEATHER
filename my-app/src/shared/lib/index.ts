@@ -1,1 +1,1 @@
-// 공유 유틸리티 함수를 export하는 파일
+export * from "./koreaDistricts";
